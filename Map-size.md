@@ -1,0 +1,7 @@
+At the moment, in order for the load_old_map layer to work the map must be square. The square can have any side length, but if it is not 200x200 pixels, you must go into the load_old_map.cpp script and change the side_of_map variable at the top to reflect the appropriate side length. If you want to use this package on a non-square map it is possible, you simply have to disable the load_old_map layer. This will preserve all functionality within a launch of the program, however the wagon ruts will be erased each time the program is restarted.
+
+Additionally, the data_generation code (within the data_generation branch) is hard coded for a 200x200 pixel map. In order to change this, there are a few places that need fixing:
+
+1) In __example.world, the size of the floorplan should be 0.1*the dimensions of the map image (the third dimension is the height of the walls, and should not matter for these purposes, so that can stay at 0.5). If you are using images with different dimensions, you will have to alter generate_map_data.sh to adjust the size of the floorplan in each world file based off the images' dimensions.
+
+2) Changing the dimensions of the floorplan will cause the robot to start in a different position within it. This means that it may not be aligned with the robot's starting pose in rviz. Since these must match, you will have to alter the initial pose of the turtlebot in the world file so that it aligns with the initial pose in rviz.
